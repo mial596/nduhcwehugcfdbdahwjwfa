@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WoofHaven · Infografía</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Lora:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF;
+  --bg:#F7F5F2;
+  --ink:#18150F;
+  --ink2:#6B6460;
+  --ink3:#A8A09A;
+  --amber:#E8780C;
+  --amber-l:#FEF0DC;
+  --amber-m:#FDD89A;
+  --green:#257A4A;
+  --green-l:#E4F5EC;
+  --border:#E5E0DA;
+  --r:16px;
+  --rl:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Sora',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;}
+
+.page{max-width:760px;margin:0 auto;padding:60px 24px 80px;}
+
+/* ── HEADER ── */
+.badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--green-l);border-radius:100px;
+  padding:5px 13px;font-size:11.5px;font-weight:500;color:var(--green);
+  margin-bottom:20px;
+}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--green);
+  animation:p 1.8s ease-in-out infinite;}
+@keyframes p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.6)}}
+
+h1{
+  font-size:clamp(2rem,5vw,3.2rem);font-weight:700;
+  letter-spacing:-.035em;line-height:1.1;margin-bottom:14px;
+}
+h1 .it{font-family:'Lora',serif;font-style:italic;font-weight:400;color:var(--amber);}
+.sub{font-size:14.5px;color:var(--ink2);max-width:430px;line-height:1.7;margin-bottom:52px;}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:52px;}
+.stat{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px 16px;text-align:center;
+  transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.07);}
+.sv{font-size:1.9rem;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--ink);margin-bottom:5px;}
+.sv b{color:var(--amber);font-weight:700;}
+.sl{font-size:11.5px;color:var(--ink3);}
+
+/* ── SEC LABEL ── */
+.sec{font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px;}
+
+/* ── FLOW ── */
+.flow-box{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--rl);padding:28px 20px 22px;
+  margin-bottom:52px;overflow-x:auto;
+}
+.flow{display:flex;align-items:flex-start;min-width:540px;}
+.fn{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;}
+.fb{
+  width:54px;height:54px;border-radius:50%;
+  background:var(--bg);border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;position:relative;
+  transition:background .2s,border-color .2s;
+}
+.fn:hover .fb{background:var(--amber-l);border-color:var(--amber-m);}
+.fn .fb::after{
+  content:attr(data-n);
+  position:absolute;top:-5px;right:-5px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--amber);color:#fff;
+  font-size:9px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.ft{font-size:11px;font-weight:500;color:var(--ink);line-height:1.3;max-width:76px;}
+.fa{flex:none;width:28px;padding-bottom:28px;text-align:center;color:var(--border);font-size:1rem;}
+
+/* ── STEPS ── */
+.steps-block{margin-bottom:52px;}
+.steps{display:flex;flex-direction:column;}
+.step{display:grid;grid-template-columns:42px 1fr;gap:0 16px;cursor:pointer;}
+.sp{display:flex;flex-direction:column;align-items:center;}
+.si{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--white);border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+  transition:background .25s,border-color .25s,transform .25s;
+  position:relative;z-index:1;
+}
+.step.open .si{background:var(--amber);border-color:var(--amber);transform:scale(1.1);}
+.sl2{width:1px;flex:1;background:var(--border);margin:3px 0;min-height:10px;}
+.step:last-child .sl2{display:none;}
+.sb{padding:8px 0 20px;}
+.sn{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px;}
+.stitle{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.sdesc{font-size:13px;color:var(--ink2);line-height:1.65;}
+.stags{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .35s;}
+.step.open .stags{max-height:60px;opacity:1;margin-top:10px;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-size:11px;padding:3px 11px;border-radius:100px;background:var(--bg);border:1px solid var(--border);color:var(--ink2);}
+
+/* ── SERVICES ── */
+.svc-block{margin-bottom:52px;}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.svc{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px 20px;position:relative;overflow:hidden;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.svc::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--amber),var(--amber-m));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.svc:hover{transform:translateY(-3px);border-color:var(--amber-m);box-shadow:0 10px 28px rgba(232,120,12,.08);}
+.svc:hover::after{transform:scaleX(1);}
+.sico{font-size:1.5rem;margin-bottom:10px;display:block;}
+.sname{font-size:14px;font-weight:600;margin-bottom:5px;}
+.sdesc2{font-size:12px;color:var(--ink2);line-height:1.6;margin-bottom:14px;}
+.sprice{font-size:12.5px;font-weight:600;color:var(--amber);display:inline-flex;align-items:center;gap:7px;}
+.sprice::before{content:'';width:10px;height:1.5px;background:var(--amber);border-radius:1px;}
+
+/* ── CONTACT ── */
+.contact{
+  background:var(--ink);border-radius:var(--rl);
+  padding:30px 28px;
+  display:grid;grid-template-columns:1fr auto;
+  gap:20px;align-items:center;
+  margin-bottom:52px;
+}
+.crows{display:flex;flex-direction:column;gap:9px;}
+.crow{display:flex;align-items:center;gap:11px;font-size:13px;color:rgba(255,255,255,.55);}
+.cico{
+  width:28px;height:28px;border-radius:8px;
+  background:rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;flex-shrink:0;
+}
+.cta{
+  background:var(--amber);color:#fff;border:none;
+  border-radius:100px;padding:13px 26px;
+  font-family:'Sora',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+  transition:background .2s,transform .15s;
+}
+.cta:hover{background:#D4690A;transform:translateY(-2px);}
+
+/* ── FOOT ── */
+.foot{text-align:center;font-size:11.5px;color:var(--ink3);}
+.foot em{font-family:'Lora',serif;font-style:italic;color:var(--amber);}
+
+/* ── REVEAL ── */
+.r{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+.r.in{opacity:1;transform:none;}
+
+@media(max-width:520px){
+  .stats{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr}
+  .cta{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="r">
+    <div class="badge"><span class="bdot"></span>Barcelona · Abierto 365 días</div>
+    <h1>Tu perro,<br><span class="it">feliz en casa.</span></h1>
+    <p class="sub">Hospedaje profesional y guardería canina en Barcelona. Cuidado personalizado, espacios amplios y amor de sobra.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats r">
+    <div class="stat"><div class="sv"><b>+500</b></div><div class="sl">Perros alojados</div></div>
+    <div class="stat"><div class="sv"><b>4.9</b>★</div><div class="sl">Valoración media</div></div>
+    <div class="stat"><div class="sv"><b>8</b> años</div><div class="sl">De experiencia</div></div>
+  </div>
+
+  <!-- FLOW -->
+  <div class="r">
+    <div class="sec">¿Cómo funciona?</div>
+    <div class="flow-box">
+      <div class="flow">
+        <div class="fn"><div class="fb" data-n="1">📋</div><div class="ft">Reserva online</div></div>
+        <div class="fa">→</div>
+        <div class="fn"><div class="fb" data-n="2">🤝</div><div class="ft">Nos conocemos</div></div>
+        <div class="fa">→</div>
+        <div class="fn"><div class="fb" data-n="3">🏡</div><div class="ft">Llegada y adaptación</div></div>
+        <div class="fa">→</div>
+        <div class="fn"><div class="fb" data-n="4">📲</div><div class="ft">Actualizaciones diarias</div></div>
+        <div class="fa">→</div>
+        <div class="fn"><div class="fb" data-n="5">😊</div><div class="ft">Vuelta a casa</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="steps-block r">
+    <div class="sec">Paso a paso · toca para ampliar</div>
+    <div class="steps" id="steps">
+
+      <div class="step open" onclick="tog(this)">
+        <div class="sp"><div class="si">📋</div><div class="sl2"></div></div>
+        <div class="sb">
+          <div class="sn">Paso 01</div>
+          <div class="stitle">Reserva online</div>
+          <div class="sdesc">Elige fecha, servicio y perfil de tu perro en 5 minutos.</div>
+          <div class="stags"><div class="tags"><span class="tag">Formulario rápido</span><span class="tag">Sin depósito</span><span class="tag">Confirmación inmediata</span></div></div>
+        </div>
+      </div>
+
+      <div class="step" onclick="tog(this)">
+        <div class="sp"><div class="si">🤝</div><div class="sl2"></div></div>
+        <div class="sb">
+          <div class="sn">Paso 02</div>
+          <div class="stitle">Nos conocemos</div>
+          <div class="sdesc">Primera visita gratuita para evaluar carácter, rutinas y necesidades.</div>
+          <div class="stags"><div class="tags"><span class="tag">Visita gratuita</span><span class="tag">Evaluación personalizada</span><span class="tag">Sin compromiso</span></div></div>
+        </div>
+      </div>
+
+      <div class="step" onclick="tog(this)">
+        <div class="sp"><div class="si">🏡</div><div class="sl2"></div></div>
+        <div class="sb">
+          <div class="sn">Paso 03</div>
+          <div class="stitle">Llegada y adaptación</div>
+          <div class="sdesc">Cama propia, rutinas respetadas y socialización supervisada.</div>
+          <div class="stags"><div class="tags"><span class="tag">Cama propia</span><span class="tag">Rutinas respetadas</span><span class="tag">Socialización</span></div></div>
+        </div>
+      </div>
+
+      <div class="step" onclick="tog(this)">
+        <div class="sp"><div class="si">📲</div><div class="sl2"></div></div>
+        <div class="sb">
+          <div class="sn">Paso 04</div>
+          <div class="stitle">Actualizaciones diarias</div>
+          <div class="sdesc">Fotos, vídeos y paseos con GPS en tiempo real cada día.</div>
+          <div class="stags"><div class="tags"><span class="tag">Fotos diarias</span><span class="tag">Cuidado 24 h</span><span class="tag">GPS en paseos</span></div></div>
+        </div>
+      </div>
+
+      <div class="step" onclick="tog(this)">
+        <div class="sp"><div class="si">😊</div><div class="sl2"></div></div>
+        <div class="sb">
+          <div class="sn">Paso 05</div>
+          <div class="stitle">Vuelta a casa feliz</div>
+          <div class="sdesc">Tu perro regresa descansado, socializado y contento.</div>
+          <div class="stags"><div class="tags"><span class="tag">Informe de estancia</span><span class="tag">Próxima reserva fácil</span></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="svc-block r">
+    <div class="sec">Servicios</div>
+    <div class="svc-grid">
+      <div class="svc"><span class="sico">🌙</span><div class="sname">Hospedaje nocturno</div><div class="sdesc2">Cama propia, rutinas respetadas y actualizaciones diarias para los dueños.</div><div class="sprice">Desde 30 €/noche</div></div>
+      <div class="svc"><span class="sico">☀️</span><div class="sname">Guardería diurna</div><div class="sdesc2">Juego, socialización y descanso supervisado durante el día.</div><div class="sprice">Desde 18 €/día</div></div>
+      <div class="svc"><span class="sico">✂️</span><div class="sname">Peluquería canina</div><div class="sdesc2">Baño, corte y cuidado completo con productos naturales.</div><div class="sprice">Desde 25 €</div></div>
+      <div class="svc"><span class="sico">🗺️</span><div class="sname">Paseos premium</div><div class="sdesc2">Rutas personalizadas con GPS en tiempo real y foto de cada salida.</div><div class="sprice">Desde 12 €/paseo</div></div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact r">
+    <div class="crows">
+      <div class="crow"><div class="cico">📍</div>Av. Diagonal 628, Sarrià-Sant Gervasi · Barcelona</div>
+      <div class="crow"><div class="cico">🕐</div>Lun–Vie 8:00–20:00 · Sáb 9:00–15:00</div>
+      <div class="crow"><div class="cico">✉️</div>hola@woofhaven.com · +34 600 000 000</div>
+    </div>
+    <button class="cta" onclick="window.location.href='mailto:hola@woofhaven.com'">Reservar plaza →</button>
+  </div>
+
+  <div class="foot"><em>WoofHaven</em> · Barcelona · Abierto los 365 días del año 🐾</div>
+</div>
+
+<script>
+function tog(el){
+  const was=el.classList.contains('open');
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('open'));
+  if(!was)el.classList.add('open');
+}
+const io=new IntersectionObserver(ee=>{ee.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
